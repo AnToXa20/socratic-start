@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12313f">
+  <meta name="description" content="«Сократический старт» — интерактивный онбординг образовательной платформы «Сократиум»: три миссии, очки, серия, бейджи и бесплатный вводный урок.">
+  <meta property="og:title" content="Сократический старт — первый шаг в Сократиуме">
+  <meta property="og:description" content="Три миссии, 26 мыслей Сократа и приз — бесплатный вводный урок.">
+  <title>Сократический старт — первый шаг в Сократиуме</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body data-phase="start">
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="site-header">
+      <a class="site-brand" href="#top" aria-label="Сократиум — в начало страницы">
+        <img src="assets/icon.svg" width="44" height="44" alt="" class="site-brand-mark">
+        <span class="site-brand-text"><strong>Сократиум</strong><small>школа учиться думать</small></span>
+      </a>
+      <div class="header-pill"><span class="pulse-dot" aria-hidden="true"></span>Первый шаг · интерактивный онбординг</div>
+    </header>
+
+    <div class="hero-layout" id="top">
+      <aside class="intro-panel" aria-label="О мини-игре">
+        <span class="eyebrow">Онбординг нового ученика</span>
+        <h1>Сократический <em>старт</em></h1>
+        <p class="hero-lead">Три маленькие миссии — и вы уже знаете, как учиться в «Сократиуме». Сократ бежит сам: ваша задача — вовремя прыгать и собирать мысли.</p>
+
+        <ol class="mission-list" aria-label="Маршрут из трёх миссий">
+          <li class="mission-list-item is-current" data-intro-step="0">
+            <span class="mission-list-num">01</span>
+            <div class="mission-list-copy"><strong>Сомневайся</strong><p>Соберите 3 мысли и разомните ум.</p></div>
+            <span class="mission-list-status" aria-hidden="true">→</span>
+          </li>
+          <li class="mission-list-item" data-intro-step="1">
+            <span class="mission-list-num">02</span>
+            <div class="mission-list-copy"><strong>Исследуй</strong><p>Соберите 6 мыслей и держите серию.</p></div>
+            <span class="mission-list-status" aria-hidden="true">→</span>
+          </li>
+          <li class="mission-list-item" data-intro-step="2">
+            <span class="mission-list-num">03</span>
+            <div class="mission-list-copy"><strong>Действуй</strong><p>Догоните афинянина и начните диалог.</p></div>
+            <span class="mission-list-status" aria-hidden="true">→</span>
+          </li>
+        </ol>
+
+        <div class="reward-preview">
+          <span class="reward-preview-label">Награда за прохождение</span>
+          <div class="reward-preview-main">
+            <span class="reward-gift" aria-hidden="true">✦</span>
+            <div><strong>Бесплатный вводный урок</strong><span>+ гайд «7 вопросов для учёбы»</span></div>
+          </div>
+        </div>
+        <p class="hero-note"><span>≈ 3 минуты</span><span>без регистрации</span><span>6 бейджей</span></p>
+      </aside>
+
+      <section class="game-column" aria-label="Мини-игра">
+        <div class="game-shell">
+          <div class="hud" id="hud">
+            <div class="hud-group">
+              <div class="hud-chip hud-chip-score"><span>Очки</span><strong id="hud-score">0</strong></div>
+              <div class="hud-chip hud-chip-streak"><span>Серия</span><strong id="hud-streak">×0</strong></div>
+              <div class="hud-chip hud-chip-time"><span>Время</span><strong id="hud-time">0,0 с</strong></div>
+            </div>
+            <div class="hud-actions">
+              <button class="hud-icon-btn" id="btn-sound" type="button" aria-label="Выключить звук" aria-pressed="true" title="Звук включён">
+                <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="m16 9 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              </button>
+              <button class="hud-btn" id="btn-pause" type="button" aria-label="Поставить игру на паузу">Пауза</button>
+            </div>
+          </div>
+
+          <div class="mission-bar" id="mission-bar">
+            <div class="mission-bar-head">
+              <div class="mission-steps" aria-hidden="true">
+                <span class="mission-step is-current" data-mission-step="0">1 · Сомневайся</span>
+                <span class="mission-step" data-mission-step="1">2 · Исследуй</span>
+                <span class="mission-step" data-mission-step="2">3 · Действуй</span>
+              </div>
+              <div class="mission-summary">
+                <span id="mission-caption">Миссия 1 из 3</span>
+                <strong id="mission-progress-label">Мысли 0 / 3</strong>
+              </div>
+            </div>
+            <div class="progress-track" id="mission-progress" role="progressbar" aria-label="Прогресс миссии" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="progress-fill" id="mission-progress-fill"></span>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage">
+          <svg id="scene" viewBox="0 0 1280 720" role="img" aria-label="Древнегреческий город. Сократ бежит по крышам, колоннам, статуям и аркам, собирая мысли на пути к диалогу.">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4f8fbd"/>
+                <stop offset="0.52" stop-color="#9ec7d7"/>
+                <stop offset="1" stop-color="#f4d9a8"/>
+              </linearGradient>
+              <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#fff0b8" stop-opacity="0.95"/>
+                <stop offset="0.45" stop-color="#ffdf9f" stop-opacity="0.4"/>
+                <stop offset="1" stop-color="#ffdf9f" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="hazeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f4e5c7" stop-opacity="0"/>
+                <stop offset="1" stop-color="#f4e5c7" stop-opacity="0.78"/>
+              </linearGradient>
+              <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8fb9c5" stop-opacity="0.1"/>
+                <stop offset="1" stop-color="#4f7f93" stop-opacity="0.75"/>
+              </linearGradient>
+              <pattern id="roofTiles" width="32" height="22" patternUnits="userSpaceOnUse">
+                <rect width="32" height="22" fill="#b85a40"/>
+                <path d="M0 0h32v7C27 14 5 14 0 7Z" fill="#ca7053"/>
+                <path d="M0 22h32v-7C27 8 5 8 0 15Z" fill="#943d2a" opacity="0.5"/>
+                <path d="M0 0h32" stroke="#8d3926" stroke-width="1.4" opacity="0.5"/>
+              </pattern>
+              <pattern id="stonePattern" width="64" height="36" patternUnits="userSpaceOnUse">
+                <rect width="64" height="36" fill="#dccdae"/>
+                <path d="M0 0h64M0 18h64M32 0v18M0 18v18M48 18v18" stroke="#bba57f" stroke-width="2" fill="none" opacity="0.65"/>
+              </pattern>
+              <linearGradient id="marbleGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#cdbb9a"/>
+                <stop offset="0.28" stop-color="#fbf4e6"/>
+                <stop offset="0.68" stop-color="#f1e6d1"/>
+                <stop offset="1" stop-color="#c7b28c"/>
+              </linearGradient>
+              <linearGradient id="columnGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#d2c09f"/>
+                <stop offset="0.3" stop-color="#fbf4e5"/>
+                <stop offset="0.72" stop-color="#eadfc8"/>
+                <stop offset="1" stop-color="#bda781"/>
+              </linearGradient>
+              <mask id="archCut" maskUnits="userSpaceOnUse" x="960" y="520" width="500" height="340">
+                <rect x="960" y="520" width="500" height="340" fill="#ffffff"/>
+                <path d="M1020 860V655A68 68 0 0 1 1156 655V860Z" fill="#000000"/>
+                <path d="M1212 860V646A88 88 0 0 1 1388 646V860Z" fill="#000000"/>
+              </mask>
+            </defs>
+
+            <!-- Фон: небо, солнце, облака, холмы и далёкий акрополь -->
+            <g id="layer-bg">
+              <rect width="1280" height="720" fill="url(#skyGrad)"/>
+              <circle cx="1032" cy="168" r="190" fill="url(#sunGlow)"/>
+              <circle cx="1032" cy="168" r="58" fill="#ffe9b0"/>
+
+              <g fill="#fff9ef" opacity="0.55">
+                <g transform="translate(145 132)">
+                  <ellipse cx="0" cy="0" rx="70" ry="24"/>
+                  <ellipse cx="-40" cy="8" rx="46" ry="18"/>
+                  <ellipse cx="48" cy="9" rx="52" ry="17"/>
+                  <ellipse cx="10" cy="-14" rx="38" ry="19"/>
+                </g>
+                <g transform="translate(500 92) scale(0.78)">
+                  <ellipse cx="0" cy="0" rx="72" ry="24"/>
+                  <ellipse cx="-42" cy="10" rx="48" ry="17"/>
+                  <ellipse cx="48" cy="10" rx="52" ry="16"/>
+                  <ellipse cx="4" cy="-15" rx="38" ry="18"/>
+                </g>
+                <g transform="translate(815 222) scale(0.62)">
+                  <ellipse cx="0" cy="0" rx="72" ry="24"/>
+                  <ellipse cx="-42" cy="10" rx="48" ry="17"/>
+                  <ellipse cx="48" cy="10" rx="52" ry="16"/>
+                  <ellipse cx="4" cy="-15" rx="38" ry="18"/>
+                </g>
+              </g>
+
+              <g fill="none" stroke="#36525c" stroke-width="3" stroke-linecap="round" opacity="0.5">
+                <path d="M770 228 q 9 -10 18 0 q 9 -10 18 0"/>
+                <path d="M832 206 q 7 -8 14 0 q 7 -8 14 0"/>
+                <path d="M686 264 q 6 -7 12 0 q 6 -7 12 0"/>
+              </g>
+
+              <path d="M0 552 C 120 490 250 500 380 540 C 500 452 730 452 860 532 C 1000 482 1140 494 1280 536 L1280 720 L0 720 Z" fill="#a6bea6"/>
+              <path d="M0 596 C 160 530 310 560 470 604 C 640 524 830 544 990 606 C 1100 568 1200 578 1280 594 L1280 720 L0 720 Z" fill="#7d997f"/>
+
+              <g transform="translate(565 356)" opacity="0.5">
+                <path d="M-30 172 Q 20 58 130 56 Q 230 58 310 172 Z" fill="#6f8b73"/>
+                <g fill="#f1e5cd">
+                  <rect x="72" y="84" width="120" height="38"/>
+                  <path d="M52 86 L 132 42 L 212 86 Z"/>
+                  <rect x="70" y="122" width="124" height="9" fill="#d9c7a7"/>
+                  <rect x="80" y="94" width="8" height="30" fill="#e4d4b8"/>
+                  <rect x="102" y="94" width="8" height="30" fill="#e4d4b8"/>
+                  <rect x="124" y="94" width="8" height="30" fill="#e4d4b8"/>
+                  <rect x="146" y="94" width="8" height="30" fill="#e4d4b8"/>
+                  <rect x="168" y="94" width="8" height="30" fill="#e4d4b8"/>
+                </g>
+              </g>
+
+              <g transform="translate(400 456)" opacity="0.6">
+                <path d="M0 104 Q 32 30 70 32 Q 110 30 152 104 Z" fill="#6f8b73"/>
+                <g fill="#f0e2c8">
+                  <rect x="38" y="66" width="68" height="24"/>
+                  <path d="M26 68 L 72 38 L 118 68 Z"/>
+                  <rect x="44" y="72" width="5" height="18" fill="#e5d6bc"/>
+                  <rect x="60" y="72" width="5" height="18" fill="#e5d6bc"/>
+                  <rect x="76" y="72" width="5" height="18" fill="#e5d6bc"/>
+                  <rect x="92" y="72" width="5" height="18" fill="#e5d6bc"/>
+                </g>
+              </g>
+
+              <g fill="#4d6a4d" opacity="0.75">
+                <path d="M62 594 C 54 546 66 498 80 480 C 94 502 98 556 90 606 Z"/>
+                <path d="M1186 612 C 1178 564 1188 520 1204 504 C 1218 526 1222 570 1214 620 Z"/>
+                <path d="M300 606 C 292 566 302 534 314 518 C 326 536 330 574 322 614 Z"/>
+              </g>
+
+              <rect x="0" y="520" width="1280" height="200" fill="url(#hazeGrad)"/>
+              <rect x="0" y="640" width="1280" height="80" fill="url(#seaGrad)"/>
+            </g>
+
+            <!-- Платформы: крыша, колонны, статуя, арки -->
+            <g id="layer-platforms">
+              <!-- Крыша древнегреческого дома -->
+              <g id="platform-roof">
+                <rect x="-20" y="612" width="424" height="180" fill="#e8d4b1"/>
+                <rect x="-20" y="612" width="424" height="12" fill="#cbb38a"/>
+                <rect x="118" y="650" width="72" height="124" rx="5" fill="#45606b"/>
+                <rect x="118" y="650" width="72" height="124" rx="5" fill="none" stroke="#b99a69" stroke-width="4"/>
+                <circle cx="176" cy="714" r="4" fill="#e1ba68"/>
+                <rect x="276" y="648" width="76" height="56" rx="4" fill="#5e8796"/>
+                <path d="M314 648 V704 M276 676 H352" fill="none" stroke="#d7c39b" stroke-width="4"/>
+                <path d="M-14 560 H 386 L 430 624 L -52 624 Z" fill="url(#roofTiles)" stroke="#873521" stroke-width="4" stroke-linejoin="round"/>
+                <rect x="-8" y="557" width="400" height="9" rx="4.5" fill="#dd8b65"/>
+                <path d="M-18 560 q -10 -19 2 -29 q 14 9 6 29 Z" fill="#c57355" stroke="#873521" stroke-width="2"/>
+                <path d="M370 560 q 12 -20 26 -8 q -8 10 -14 18 Z" fill="#c57355" stroke="#873521" stroke-width="2"/>
+                <path d="M-8 636 C 30 624 56 638 82 632 C 72 666 80 704 72 748 L 34 748 C 46 708 34 676 14 650 Z" fill="#5c7b4c" opacity="0.85"/>
+                <path d="M30 624 C 44 640 38 658 54 674" fill="none" stroke="#46633c" stroke-width="3" stroke-linecap="round"/>
+                <path d="M16 642 C 30 654 30 684 20 706" fill="none" stroke="#46633c" stroke-width="3" stroke-linecap="round"/>
+              </g>
+
+              <!-- Колонны -->
+              <g id="platform-columns">
+                <rect x="438" y="520" width="188" height="26" rx="4" fill="url(#marbleGrad)" stroke="#bda986" stroke-width="3"/>
+                <rect x="443" y="546" width="178" height="9" fill="#c7b28c" opacity="0.75"/>
+                <g>
+                  <rect x="461" y="548" width="40" height="330" fill="url(#columnGrad)" stroke="#bca882" stroke-width="2"/>
+                  <g stroke="#c8b794" stroke-width="2" opacity="0.7">
+                    <path d="M469 552 V874 M477 552 V874 M485 552 V874 M493 552 V874"/>
+                  </g>
+                  <rect x="451" y="548" width="60" height="13" rx="2" fill="#f4ebd9" stroke="#bfa983" stroke-width="2"/>
+                  <path d="M458 561 H504 L498 572 H464 Z" fill="#e6d8be" stroke="#bfa983" stroke-width="2"/>
+                  <rect x="453" y="870" width="56" height="11" rx="3" fill="#eddfc6" stroke="#bfa983" stroke-width="2"/>
+                  <path d="M457 881 H505 L514 899 H448 Z" fill="#dccbab" stroke="#bfa983" stroke-width="2"/>
+                </g>
+                <g transform="translate(97 0)">
+                  <rect x="461" y="548" width="40" height="330" fill="url(#columnGrad)" stroke="#bca882" stroke-width="2"/>
+                  <g stroke="#c8b794" stroke-width="2" opacity="0.7">
+                    <path d="M469 552 V874 M477 552 V874 M485 552 V874 M493 552 V874"/>
+                  </g>
+                  <rect x="451" y="548" width="60" height="13" rx="2" fill="#f4ebd9" stroke="#bfa983" stroke-width="2"/>
+                  <path d="M458 561 H504 L498 572 H464 Z" fill="#e6d8be" stroke="#bfa983" stroke-width="2"/>
+                  <rect x="453" y="870" width="56" height="11" rx="3" fill="#eddfc6" stroke="#bfa983" stroke-width="2"/>
+                  <path d="M457 881 H505 L514 899 H448 Z" fill="#dccbab" stroke="#bfa983" stroke-width="2"/>
+                </g>
+              </g>
+
+              <!-- Постамент со статуей -->
+              <g id="platform-statue">
+                <rect x="700" y="540" width="185" height="24" rx="3" fill="url(#marbleGrad)" stroke="#bca782" stroke-width="3"/>
+                <rect x="712" y="564" width="161" height="86" fill="#e8d9be" stroke="#bfa982" stroke-width="2.5"/>
+                <rect x="700" y="650" width="185" height="20" rx="3" fill="#dcc9aa" stroke="#bfa982" stroke-width="2.5"/>
+                <g fill="none" stroke="#bca47e" stroke-width="2" opacity="0.5">
+                  <path d="M726 582 H858 M726 604 H858 M726 626 H858"/>
+                  <path d="M756 566 V648 M790 566 V648 M824 566 V648"/>
+                </g>
+                <g transform="translate(838 540)">
+                  <path d="M-23 0 L-27 -66 C-29 -88 -16 -98 -2 -98 C14 -98 28 -86 25 -64 L22 0 Z" fill="#f0e7d5" stroke="#c6b596" stroke-width="2.5"/>
+                  <path d="M-17 -4 C-16 -24 -7 -38 0 -66 C7 -42 15 -26 17 -4 Z" fill="#e6d9c1" opacity="0.8"/>
+                  <path d="M-10 -70 C-4 -54 6 -54 12 -70" fill="none" stroke="#cfbfa1" stroke-width="2"/>
+                  <path d="M11 -89 C18 -72 16 -54 10 -39" fill="none" stroke="#cfbfa1" stroke-width="2"/>
+                  <circle cx="0" cy="-113" r="16" fill="#f4eddf" stroke="#c6b596" stroke-width="2.5"/>
+                  <path d="M-19 -122 C-18 -146 15 -148 20 -123 C11 -132 -8 -132 -19 -122 Z" fill="#d6c5a7" stroke="#b7a27f" stroke-width="2"/>
+                  <path d="M0 -129 V-157" stroke="#b7a27f" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M-17 -116 q 7 -5 14 0 M3 -116 q 7 -5 14 0" fill="none" stroke="#a99473" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M8 -106 q 7 3 0 8" fill="none" stroke="#b19b78" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M36 0 V-155" stroke="#ad9671" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M36 -155 L29 -135 L43 -135 Z" fill="#d9c6a2" stroke="#ad9671" stroke-width="2"/>
+                </g>
+              </g>
+
+              <!-- Арки -->
+              <g id="platform-arches">
+                <rect x="970" y="530" width="470" height="28" rx="4" fill="url(#marbleGrad)" stroke="#bca782" stroke-width="3"/>
+                <g mask="url(#archCut)">
+                  <rect x="970" y="558" width="470" height="330" fill="url(#stonePattern)"/>
+                  <g fill="none" stroke="#b59f79" stroke-width="2" opacity="0.5">
+                    <path d="M970 590 H1440 M970 626 H1440 M970 666 H1440 M970 710 H1440 M970 754 H1440 M970 798 H1440"/>
+                  </g>
+                </g>
+                <path d="M1020 890 V655 A68 68 0 0 1 1156 655 V890" fill="none" stroke="#b9a47e" stroke-width="7"/>
+                <path d="M1212 890 V646 A88 88 0 0 1 1388 646 V890" fill="none" stroke="#b9a47e" stroke-width="7"/>
+                <path d="M1028 890 V657 A60 60 0 0 1 1148 657 V890" fill="none" stroke="#e7d9bd" stroke-width="3" opacity="0.8"/>
+                <path d="M1220 890 V649 A80 80 0 0 1 1380 649 V890" fill="none" stroke="#e7d9bd" stroke-width="3" opacity="0.8"/>
+                <rect x="970" y="558" width="470" height="7" fill="#c4b08c" opacity="0.75"/>
+              </g>
+            </g>
+
+            <!-- Персонажи и облачко с цитатой -->
+            <g id="layer-characters">
+              <g id="victim" transform="translate(530,520)"></g>
+
+              <g id="socrates" transform="translate(100,560)"></g>
+
+              <!-- Облачко с цитатой (содержимое создаёт game.js) -->
+              <g id="quote-bubble" visibility="hidden"></g>
+            </g>
+          </svg>
+            </div>
+            <div class="coach-tip" id="coach-tip" role="note"><span class="coach-icon" aria-hidden="true">↗</span><span><strong>Прыгайте через разрыв.</strong> Нажмите «Прыжок» или тапните по полю.</span></div>
+            <div class="float-layer" id="float-layer" aria-hidden="true"></div>
+            <div class="toast-layer" id="toast-layer" role="status" aria-live="polite"></div>
+          </div>
+
+          <p class="keyboard-hint"><kbd>Пробел</kbd>, <kbd>W</kbd> или <kbd>↑</kbd> — прыжок · <kbd>P</kbd> — пауза · <kbd>R</kbd> — заново</p>
+          <p class="game-caption">Серия растёт с каждым прыжком без падения — и приносит больше очков.</p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <span>© 2026 Сократиум · школа учиться думать</span>
+      <span>Учебный кейс: прикладная задача — онбординг новых учеников</span>
+    </footer>
+  </main>
+
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Старт / онбординг -->
+  <div class="modal-layer" id="modal-start" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="modal-card start-card">
+      <div class="brand-row">
+        <img class="brand-mark" src="assets/icon.svg" width="52" height="52" alt="">
+        <span class="eyebrow">Сократиум · первый шаг</span>
+      </div>
+      <h1 id="start-title">Сократический <em>старт</em></h1>
+      <p class="lead">Проведите Сократа через три мысли. Это короткий онбординг: вы попробуете формат обучения и получите приз.</p>
+
+      <div class="start-missions" aria-label="Три миссии">
+        <div class="start-mission"><span class="start-mission-num">1</span><div><strong>Сомневайся</strong><small>3 мысли</small></div></div>
+        <div class="start-mission"><span class="start-mission-num">2</span><div><strong>Исследуй</strong><small>6 мыслей</small></div></div>
+        <div class="start-mission"><span class="start-mission-num">3</span><div><strong>Действуй</strong><small>догнать афинянина</small></div></div>
+      </div>
+
+      <div class="rules">
+        <div class="rule">
+          <span class="rule-num">1</span>
+          <p><strong>Сократ бежит сам.</strong> Прыгайте кнопкой «Прыжок», тапом по полю или пробелом.</p>
+        </div>
+        <div class="rule">
+          <span class="rule-num">2</span>
+          <p><strong>Собирайте мысли и серию.</strong> Каждый прыжок — мысль Сократа, очки и шаг к бейджу.</p>
+        </div>
+        <div class="rule">
+          <span class="rule-num">3</span>
+          <p><strong>Пройдите три миссии.</strong> В финале — бесплатный вводный урок и гайд для учёбы.</p>
+        </div>
+      </div>
+
+      <div class="start-meta">
+        <div class="start-record" id="start-record">Первый запуск — установите свой рекорд.</div>
+        <div class="keys">
+          <span><kbd>Пробел</kbd> / <kbd>W</kbd> / <kbd>↑</kbd> — прыжок</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-wide" id="btn-start" type="button">Начать путь <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="fineprint">Демо-платформа «Сократиум» · учебный кейс. Без регистрации и отправки данных.</p>
+    </div>
+  </div>
+
+  <!-- Пауза -->
+  <div class="modal-layer hidden" id="modal-pause" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="modal-card compact-card">
+      <span class="eyebrow">Пауза</span>
+      <h2 id="pause-title">Сократ переводит дыхание</h2>
+      <p class="lead">Можно вернуться в игру или начать путь заново.</p>
+      <div class="modal-actions modal-actions-column">
+        <button class="btn btn-primary" id="btn-resume" type="button">Продолжить</button>
+        <button class="btn btn-secondary" id="btn-restart-pause" type="button">Начать заново</button>
+        <button class="btn btn-quiet" id="btn-menu-pause" type="button">В главное меню</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Миссия выполнена -->
+  <div class="modal-layer hidden" id="modal-mission" role="dialog" aria-modal="true" aria-labelledby="mission-modal-title">
+    <div class="modal-card mission-card" id="mission-card">
+      <span class="eyebrow" id="mission-modal-eyebrow">Миссия 1 из 3</span>
+      <div class="mission-check" aria-hidden="true">✓</div>
+      <h2 id="mission-modal-title">Миссия пройдена!</h2>
+      <p class="lead" id="mission-modal-takeaway"></p>
+      <div class="badge-unlock" id="mission-modal-badge">
+        <span class="badge-medal" id="mission-modal-badge-icon" aria-hidden="true">★</span>
+        <div><span>Новый бейдж</span><strong id="mission-modal-badge-title">Первый вопрос</strong></div>
+      </div>
+      <div class="stats mission-stats">
+        <div class="stat"><span>Мысли</span><strong id="mission-modal-thoughts">3</strong></div>
+        <div class="stat"><span>Бонус</span><strong id="mission-modal-bonus">+50</strong></div>
+        <div class="stat"><span>Всего очков</span><strong id="mission-modal-score">0</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-wide" id="btn-next-mission" type="button">Следующая миссия <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="fineprint" id="mission-modal-next-note">Впереди — миссия «Исследуй».</p>
+    </div>
+  </div>
+
+  <!-- Финал / поражение -->
+  <div class="modal-layer hidden" id="modal-result" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card result-card" id="result-card">
+      <div class="result-head">
+        <span class="eyebrow" id="result-eyebrow">Погоня завершена</span>
+        <h2 id="result-title">Афинянин пойман!</h2>
+        <p class="lead" id="result-message"></p>
+      </div>
+      <div class="stats result-stats">
+        <div class="stat stat-score"><span>Счёт</span><strong id="result-score">0</strong></div>
+        <div class="stat"><span>Время</span><strong id="result-time">0,0 с</strong></div>
+        <div class="stat"><span>Серия</span><strong id="result-streak">0</strong></div>
+        <div class="stat"><span>Рекорд</span><strong id="result-best">—</strong></div>
+      </div>
+      <p class="result-breakdown" id="result-breakdown"></p>
+
+      <div class="result-badges-wrap" id="result-badges-wrap">
+        <span class="result-badges-title">Ваши бейджи</span>
+        <div class="badge-row" id="result-badges"></div>
+      </div>
+
+      <div class="result-win-extra" id="result-win-extra">
+        <div class="reward-box" id="result-reward">
+          <span class="reward-gift" aria-hidden="true">✦</span>
+          <div><span class="reward-label">Ваш приз</span><strong>Бесплатный вводный урок + гайд «7 вопросов для учёбы»</strong></div>
+        </div>
+        <form class="lead-form" id="lead-form" novalidate>
+          <label class="lead-form-label" for="lead-email">Куда отправить доступ к вводному уроку?</label>
+          <div class="lead-form-row">
+            <input class="lead-input" id="lead-email" name="email" type="email" placeholder="name@example.com" autocomplete="email" inputmode="email">
+            <button class="btn btn-primary" id="lead-submit" type="submit">Записаться на урок <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="form-note" id="form-note">Демо-режим: email остаётся в браузере и никуда не отправляется.</p>
+        </form>
+        <div class="lead-success hidden" id="lead-success" role="status"></div>
+      </div>
+
+      <div class="modal-actions result-actions">
+        <button class="btn btn-secondary" id="btn-replay" type="button">Сыграть ещё раз</button>
+        <button class="btn btn-quiet" id="btn-menu" type="button">В главное меню</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="touch-controls" aria-label="Сенсорное управление">
+    <button class="touch-btn touch-jump" id="touch-jump" type="button" aria-label="Прыжок">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="touch-jump-label">Прыжок</span>
+    </button>
+  </div>
+
+  <script src="characters.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

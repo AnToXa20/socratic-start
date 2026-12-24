@@ -1,0 +1,73 @@
+/*
+ * Дополнительные мобильные правила для «Сократического старта».
+ * Основная адаптивная вёрстка находится в styles.css; этот файл
+ * подключается после неё и отвечает за сенсорные и safe-area детали.
+ */
+
+html,
+body {
+  overscroll-behavior: none;
+}
+
+.hud,
+.touch-controls,
+.stage,
+.coach-tip {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.touch-controls {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+/* На iOS Safari input с font-size < 16px вызывает масштабирование страницы. */
+@supports (-webkit-touch-callout: none) {
+  .lead-input {
+    font-size: 16px;
+  }
+}
+
+/* В ландшафте на сенсорных устройствах стартовый экран не должен
+   перекрываться большой кнопкой прыжка (она скрыта вне игры). */
+@media (orientation: landscape) and (pointer: coarse) {
+  .modal-layer {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Высокие узкие экраны: компактный стартовый экран, чтобы кнопка
+   «Начать путь» всегда была видна без прокрутки. */
+@media (orientation: portrait) and (max-height: 640px) {
+  .start-card {
+    padding-top: 18px;
+    padding-bottom: 12px;
+  }
+
+  .start-card h1 {
+    font-size: 29px;
+    margin-bottom: 7px;
+  }
+
+  .start-card .lead {
+    margin-bottom: 8px;
+    font-size: 11.5px;
+  }
+
+  .start-card .rule {
+    padding: 5px 7px;
+  }
+
+  .start-card .rule p {
+    font-size: 10px;
+  }
+
+  .start-card .start-meta {
+    margin-bottom: 7px;
+  }
+
+  .start-card .fineprint {
+    display: none;
+  }
+}

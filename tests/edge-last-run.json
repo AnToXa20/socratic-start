@@ -3,118 +3,118 @@
   "passed": 22,
   "failed": 0,
   "filter": null,
-  "finishedAt": "2026-12-24T14:40:47.466Z",
+  "finishedAt": "2026-12-24T15:41:45.926Z",
   "browser": "msedge.exe",
   "results": [
     {
       "name": "TC-01. Загрузка, стартовый экран, 3 миссии, 26 мыслей и 6 бейджей",
       "status": "passed",
-      "durationMs": 1283
+      "durationMs": 1487
     },
     {
       "name": "TC-02. Старт: автобег, таймер и первая миссия",
       "status": "passed",
-      "durationMs": 1622
+      "durationMs": 1717
     },
     {
       "name": "TC-03. Управление только прыжком: A/← не двигают Сократа",
       "status": "passed",
-      "durationMs": 1293
+      "durationMs": 1405
     },
     {
       "name": "TC-04. Первый прыжок: очки, серия, мысль и прогресс",
       "status": "passed",
-      "durationMs": 1053
+      "durationMs": 1122
     },
     {
       "name": "TC-05. Миссия 1: три мысли, бонус и бейдж «Первый вопрос»",
       "status": "passed",
-      "durationMs": 4328
+      "durationMs": 4456
     },
     {
       "name": "TC-06. Миссия 2: шесть мыслей, бейджи серии и переход к финалу",
       "status": "passed",
-      "durationMs": 12309
+      "durationMs": 12381
     },
     {
       "name": "TC-07. Полный цикл: три миссии, победа, приз и CTA",
       "status": "passed",
-      "durationMs": 51330
+      "durationMs": 51350
     },
     {
       "name": "TC-08. Поражение при падении и повторная попытка",
       "status": "passed",
-      "durationMs": 2632
+      "durationMs": 2682
     },
     {
       "name": "TC-09. Поражение при побеге афинянина",
       "status": "passed",
-      "durationMs": 3612
+      "durationMs": 3799
     },
     {
       "name": "TC-10. Пауза останавливает таймер, продолжение возвращает игру",
       "status": "passed",
-      "durationMs": 1712
+      "durationMs": 1769
     },
     {
       "name": "TC-11. Перезапуск из паузы сбрасывает очки, серию и миссию",
       "status": "passed",
-      "durationMs": 1438
+      "durationMs": 1609
     },
     {
       "name": "TC-12. Возврат в главное меню из паузы",
       "status": "passed",
-      "durationMs": 1377
+      "durationMs": 1341
     },
     {
       "name": "TC-13. Рекорд и бейджи сохраняются после перезагрузки",
       "status": "passed",
-      "durationMs": 1977
+      "durationMs": 1902
     },
     {
       "name": "TC-14. CTA-форма: валидация email, успех и приватность",
       "status": "passed",
-      "durationMs": 1661
+      "durationMs": 1722
     },
     {
       "name": "TC-15. Звук: переключатель, сохранение настройки",
       "status": "passed",
-      "durationMs": 1736
+      "durationMs": 1799
     },
     {
       "name": "TC-16. Портретный режим и сенсорное управление (390×844)",
       "status": "passed",
-      "durationMs": 1954
+      "durationMs": 1951
     },
     {
       "name": "TC-17. Компактный экран 320×568: всё помещается без наложений",
       "status": "passed",
-      "durationMs": 937
+      "durationMs": 1011
     },
     {
       "name": "TC-18. Граница побега относительно ширины сцены",
       "status": "passed",
-      "durationMs": 1247
+      "durationMs": 1219
     },
     {
       "name": "TC-19. Генерация 200 платформ и четыре типа",
       "status": "passed",
-      "durationMs": 1124
+      "durationMs": 1021
     },
     {
       "name": "TC-20. Нет внешних запросов и ошибок загрузки",
       "status": "passed",
-      "durationMs": 1364
+      "durationMs": 1381
     },
     {
       "name": "TC-21. Запуск Enter, прыжки W и ↑",
       "status": "passed",
-      "durationMs": 1659
+      "durationMs": 1740
     },
     {
       "name": "TC-22. Камера и бесконечная генерация в реальном времени",
       "status": "passed",
-      "durationMs": 3704
+      "durationMs": 3668
     }
   ]
 }

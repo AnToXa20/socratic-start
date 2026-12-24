@@ -1,0 +1,71 @@
+{
+  "total": 4,
+  "passed": 4,
+  "checkedAt": "2026-12-24T15:38:01.431Z",
+  "viewport": "390×844 @2x (isMobile, hasTouch)",
+  "forceDarkArgs": [
+    "--enable-features=WebContentsForceDark",
+    "--blink-settings=forceDarkModeEnabled=true,preferredColorScheme=0"
+  ],
+  "forceDarkModeArgs": [
+    "--enable-features=WebContentsForceDark",
+    "--force-dark-mode"
+  ],
+  "results": [
+    {
+      "name": "light-normal",
+      "colorScheme": "light",
+      "meta": "only light",
+      "computed": "light only",
+      "stage": {
+        "x": 15,
+        "y": 196.390625,
+        "width": 360,
+        "height": 418.59375
+      },
+      "errors": []
+    },
+    {
+      "name": "dark-normal",
+      "colorScheme": "dark",
+      "meta": "only light",
+      "computed": "light only",
+      "stage": {
+        "x": 15,
+        "y": 196.390625,
+        "width": 360,
+        "height": 418.59375
+      },
+      "errors": [],
+      "meanAbsDiffFromBaseline": 0
+    },
+    {
+      "name": "dark-forced",
+      "colorScheme": "dark",
+      "meta": "only light",
+      "computed": "light only",
+      "stage": {
+        "x": 15,
+        "y": 196.390625,
+        "width": 360,
+        "height": 418.59375
+      },
+      "errors": [],
+      "meanAbsDiffFromBaseline": 0
+    },
+    {
+      "name": "dark-force-dark-mode",
+      "colorScheme": "dark",
+      "meta": "only light",
+      "computed": "light only",
+      "stage": {
+        "x": 15,
+        "y": 196.390625,
+        "width": 360,
+        "height": 418.59375
+      },
+      "errors": [],
+      "meanAbsDiffFromBaseline": 0
+    }
+  ]
+}

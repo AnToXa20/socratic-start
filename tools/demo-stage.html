@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Сократический старт — демо-сцена</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 1920px; height: 1080px; margin: 0; overflow: hidden; }
+    body {
+      position: relative;
+      color: #f7eedb;
+      font-family: "Segoe UI", system-ui, Arial, sans-serif;
+      background:
+        radial-gradient(1000px 800px at 9% 0%, rgba(122, 177, 193, 0.33), transparent 64%),
+        radial-gradient(900px 700px at 95% 100%, rgba(196, 105, 66, 0.26), transparent 66%),
+        linear-gradient(135deg, #1a4050 0%, #102b37 55%, #091b24 100%);
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.23;
+      pointer-events: none;
+      background-image:
+        linear-gradient(90deg, rgba(255, 238, 201, 0.07) 1px, transparent 1px),
+        linear-gradient(rgba(255, 238, 201, 0.07) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+    }
+    .glow {
+      position: absolute;
+      width: 720px;
+      height: 720px;
+      right: 120px;
+      top: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 198, 124, 0.2), transparent 66%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+    .top {
+      position: absolute;
+      top: 42px;
+      left: 84px;
+      right: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 3;
+    }
+    .brand { display: flex; align-items: center; gap: 15px; }
+    .brand img { width: 54px; height: 54px; border-radius: 15px; box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+    .brand strong { display: block; color: #fff0d4; font-family: Georgia, serif; font-size: 25px; line-height: 1; }
+    .brand small { display: block; margin-top: 4px; color: rgba(242, 222, 190, 0.62); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .top-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 16px; border: 1px solid rgba(240, 214, 160, 0.28); border-radius: 999px;
+      background: rgba(9, 28, 37, 0.5); color: rgba(250, 235, 207, 0.8);
+      font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #e3ad69; box-shadow: 0 0 0 5px rgba(227, 173, 105, 0.15); }
+
+    .copy {
+      position: absolute;
+      top: 166px;
+      left: 84px;
+      width: 930px;
+      z-index: 2;
+    }
+    .chapter {
+      color: #d9b675;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .chapter::before {
+      content: "";
+      display: inline-block;
+      width: 36px;
+      height: 1px;
+      margin-right: 13px;
+      vertical-align: middle;
+      background: #d9b675;
+    }
+    h1 {
+      margin: 0 0 26px;
+      max-width: 900px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 68px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      color: #fff2dc;
+      text-wrap: balance;
+    }
+    h1 em { color: #e3a36d; font-style: italic; }
+    .lead {
+      max-width: 790px;
+      margin: 0 0 28px;
+      color: rgba(227, 233, 229, 0.83);
+      font-size: 23px;
+      line-height: 1.48;
+    }
+    .bullets {
+      display: grid;
+      gap: 12px;
+      margin: 0 0 28px;
+      padding: 0;
+      list-style: none;
+      max-width: 830px;
+    }
+    .bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      color: #f3e9d4;
+      font-size: 21px;
+      line-height: 1.35;
+    }
+    .bullets li::before {
+      content: "✦";
+      flex: none;
+      margin-top: 3px;
+      color: #e4b06c;
+      font-size: 16px;
+    }
+    .live {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 26px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .live.is-visible { opacity: 1; transform: translateY(0); }
+    .live-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid rgba(232, 198, 124, 0.36);
+      border-radius: 999px;
+      background: rgba(8, 27, 37, 0.6);
+      color: rgba(245, 233, 211, 0.62);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .live-chip strong { color: #ffe0a5; font-size: 19px; font-family: Georgia, serif; letter-spacing: 0; text-transform: none; }
+    .live-badges { display: inline-flex; gap: 5px; margin-left: 4px; }
+    .live-badge {
+      display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid rgba(238, 215, 164, 0.18); background: rgba(9, 25, 33, 0.5);
+      color: rgba(245, 232, 208, 0.27); font-family: Georgia, serif; font-size: 12px;
+      transition: all .3s ease;
+    }
+    .live-badge.is-earned {
+      border-color: rgba(255, 234, 189, 0.7);
+      background: linear-gradient(145deg, #f0d79f, #b47a3e);
+      color: #332312;
+      box-shadow: 0 5px 14px rgba(0,0,0,.25);
+      transform: scale(1.08);
+    }
+    .steps { display: flex; gap: 8px; margin: 0 0 30px; padding: 0; list-style: none; }
+    .steps li {
+      display: flex; align-items: center; gap: 9px;
+      padding: 9px 14px 9px 10px;
+      border: 1px solid rgba(239, 214, 164, 0.15);
+      border-radius: 12px;
+      background: rgba(8, 26, 35, 0.34);
+      color: rgba(235, 224, 205, 0.58);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      transition: all .25s ease;
+    }
+    .steps li span { color: #be9a61; font-family: Georgia, serif; font-size: 15px; }
+    .steps li.is-current {
+      border-color: rgba(228, 181, 108, 0.55);
+      background: rgba(14, 40, 51, 0.78);
+      color: #fff0d5;
+      transform: translateY(-2px);
+    }
+    .steps li.is-done { color: #b4cb9a; border-color: rgba(133, 165, 108, 0.35); }
+    .steps li.is-done span { color: #a9c68e; }
+    .foot {
+      display: flex; gap: 26px; color: rgba(233, 222, 203, 0.42);
+      font-size: 12px; letter-spacing: .02em;
+    }
+
+    .phone-wrap {
+      position: absolute;
+      top: 75px;
+      right: 86px;
+      width: 452px;
+      height: 948px;
+      z-index: 2;
+    }
+    .phone {
+      position: relative;
+      width: 452px;
+      height: 948px;
+      padding: 9px;
+      border-radius: 51px;
+      background: linear-gradient(135deg, #f0d79f 0%, #9e7b44 24%, #f2e0b5 49%, #8f6c3c 77%, #ead49e 100%);
+      box-shadow:
+        0 50px 100px rgba(0, 0, 0, 0.58),
+        0 2px 0 rgba(255, 255, 255, 0.18) inset,
+        0 0 0 1px rgba(255, 255, 255, 0.07);
+    }
+    .phone::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 43px;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 247, 228, 0.24);
+    }
+    iframe {
+      display: block;
+      width: 434px;
+      height: 930px;
+      border: 0;
+      border-radius: 42px;
+      background: #0c202a;
+      overflow: hidden;
+    }
+    .phone-note {
+      position: absolute;
+      right: 0;
+      bottom: -34px;
+      left: 0;
+      color: rgba(234, 222, 201, 0.42);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .bottom-line {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 10px;
+      z-index: 5;
+      background: repeating-linear-gradient(90deg, #b25738 0 24px, #d9b574 24px 30px, #f1dfb8 30px 36px, #d9b574 36px 42px);
+      opacity: .9;
+    }
+    .copy.is-switching { animation: copy-in .35s ease-out; }
+    @keyframes copy-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <header class="top">
+    <div class="brand">
+      <img src="../assets/icon.svg" alt="">
+      <div><strong>Сократиум</strong><small>школа учиться думать</small></div>
+    </div>
+    <div class="top-pill"><span class="dot"></span>Итоговый проект · видео-демо · 2–3 минуты</div>
+  </header>
+
+  <main class="copy" id="copy">
+    <div class="chapter" id="chapter">01 · Прикладная задача</div>
+    <h1 id="title">Онбординг нового ученика</h1>
+    <p class="lead" id="lead"></p>
+    <ul class="bullets" id="bullets"></ul>
+    <div class="live" id="live">
+      <span class="live-chip">Очки <strong id="live-score">0</strong></span>
+      <span class="live-chip">Серия <strong id="live-streak">×0</strong></span>
+      <span class="live-chip">Время <strong id="live-time">0,0 с</strong></span>
+      <span class="live-chips live-badges" id="live-badges"></span>
+    </div>
+    <ol class="steps" aria-label="Миссии">
+      <li data-step="0"><span>01</span>Сомневайся</li>
+      <li data-step="1"><span>02</span>Исследуй</li>
+      <li data-step="2"><span>03</span>Действуй</li>
+    </ol>
+    <div class="foot">
+      <span>«Сократический старт» · учебный кейс</span>
+      <span>Тощев А. О. · 254-334 · 2026</span>
+    </div>
+  </main>
+
+  <section class="phone-wrap" aria-label="Игра на телефоне">
+    <div class="phone">
+      <iframe id="game-frame" src="../index.html?seed=7" title="Сократический старт — демо" scrolling="no"></iframe>
+    </div>
+    <div class="phone-note">Портретный режим · 434×930</div>
+  </section>
+
+  <div class="bottom-line"></div>
+
+  <script>
+    const panels = {
+      intro: {
+        chapter: '01 · Прикладная задача',
+        title: 'Онбординг нового ученика',
+        lead: '«Сократиум» учит учиться: задавать вопросы, проверять идеи и действовать. Первое знакомство — не текст, а короткий интерактивный квест.',
+        bullets: [
+          'Прикладная задача: познакомить нового ученика с форматом обучения',
+          'Аудитория: 16–30 лет, впервые на платформе',
+          'Цель: 3 миссии → приз → запись на вводный урок',
+        ],
+      },
+      start: {
+        chapter: '02 · Стартовый экран',
+        title: 'Три миссии —<br><em>один маршрут</em>',
+        lead: 'Правила, цели и награда объясняются до старта: пользователь понимает, зачем играть и что получит.',
+        bullets: [
+          'Сомневайся — собрать 3 мысли',
+          'Исследуй — собрать 6 мыслей и удержать серию',
+          'Действуй — догнать афинянина',
+        ],
+      },
+      m1: {
+        chapter: '03 · Механика: очки и серия',
+        title: 'Каждый прыжок —<br><em>это очки</em>',
+        lead: 'Сократ бежит сам — игрок отвечает только за прыжок. Каждая мысль Сократа становится обратной связью.',
+        bullets: [
+          '+10 за прыжок и бонус за серию — до +20',
+          'Серия растёт без падений и повышает множитель',
+          'Прогресс-бар миссии: «Мысли 0 / 3»',
+        ],
+      },
+      m1done: {
+        chapter: '04 · Механика: уровни и бейджи',
+        title: 'Миссия 1 —<br><em>бейдж и бонус</em>',
+        lead: 'Экран завершения миссии фиксирует результат, объясняет практическую ценность и ведёт к следующему шагу.',
+        bullets: [
+          '+50 очков за завершённую миссию',
+          'Бейдж «Первый вопрос» открыт',
+          'Вывод: хороший вопрос сильнее готового ответа',
+        ],
+      },
+      m2: {
+        chapter: '05 · Механика: стрик и коллекция',
+        title: 'Серия 5 —<br><em>новый бейдж</em>',
+        lead: 'Вторая миссия добавляет шесть мыслей и держит серию: без падений множитель очков растёт.',
+        bullets: [
+          '6 мыслей во второй миссии',
+          'Серия 5 и серия 10 открывают бейджи',
+          'Всего 6 бейджей — есть что собирать',
+        ],
+      },
+      m3: {
+        chapter: '06 · Механика: таймер и финал',
+        title: 'Финал: догнать<br><em>афинянина</em>',
+        lead: 'Третья миссия — кульминация. Прогресс-бар «Диалог %» показывает, насколько близок диалог.',
+        bullets: [
+          'Общий таймер идёт через все миссии',
+          'Бонус за скорость — до +60 очков',
+          'Цель — довести пользователя до финального экрана',
+        ],
+      },
+      win: {
+        chapter: '07 · Механика: награда и CTA',
+        title: 'Финал: приз<br><em>и целевое действие</em>',
+        lead: 'Экран результата подводит итог и предлагает следующий шаг — запись на бесплатный вводный урок.',
+        bullets: [
+          'Счёт, время, лучшая серия и рекорд',
+          '6 бейджей + приз: вводный урок и гайд',
+          'CTA-форма с валидацией email и промокодом',
+        ],
+      },
+      outro: {
+        chapter: '08 · Итог',
+        title: 'Сократический<br><em>старт</em>',
+        lead: 'Онбординг-квест, который превращает первое знакомство с платформой в понятный и измеримый путь.',
+        bullets: [
+          'Игровой цикл: старт → действие → обратная связь → результат → повтор',
+          '22 автотеста: Chrome 22/22 и Edge 22/22',
+          'GitHub Pages · исходники и README в репозитории',
+        ],
+      },
+    };
+
+    const copy = document.getElementById('copy');
+    const frame = document.getElementById('game-frame');
+    const live = document.getElementById('live');
+    const badgeOrder = ['seeker', 'explorer', 'dialogue', 'streak5', 'streak10', 'fast'];
+    const badgeIcons = { seeker: '?', explorer: '⌕', dialogue: '↔', streak5: '5', streak10: '10', fast: '↯' };
+
+    const liveBadges = document.getElementById('live-badges');
+    for (const id of badgeOrder) {
+      const el = document.createElement('span');
+      el.className = 'live-badge';
+      el.dataset.badge = id;
+      el.textContent = badgeIcons[id];
+      el.title = id;
+      liveBadges.append(el);
+    }
+
+    window.showPanel = function showPanel(key) {
+      const panel = panels[key];
+      if (!panel) return;
+      document.getElementById('chapter').innerHTML = panel.chapter;
+      document.getElementById('title').innerHTML = panel.title;
+      document.getElementById('lead').textContent = panel.lead;
+      const ul = document.getElementById('bullets');
+      ul.replaceChildren();
+      for (const text of panel.bullets) {
+        const li = document.createElement('li');
+        li.textContent = text;
+        ul.append(li);
+      }
+      copy.classList.remove('is-switching');
+      void copy.offsetWidth;
+      copy.classList.add('is-switching');
+    };
+
+    function updateLive() {
+      try {
+        const w = frame.contentWindow;
+        if (!w || !w.__game || !w.__game.state) return;
+        const s = w.__game.state();
+        live.classList.toggle('is-visible', s.phase !== 'start');
+        document.getElementById('live-score').textContent = String(s.score);
+        document.getElementById('live-streak').textContent = `×${s.streak}`;
+        document.getElementById('live-time').textContent =
+          (Number.isFinite(s.time) ? s.time.toFixed(1).replace('.', ',') : '0,0') + ' с';
+        for (const el of liveBadges.children) {
+          el.classList.toggle('is-earned', s.badges.includes(el.dataset.badge));
+        }
+        document.querySelectorAll('.steps li').forEach((el, i) => {
+          el.classList.toggle('is-current', s.phase !== 'start' && i === s.missionIndex);
+          el.classList.toggle('is-done', i < s.missionIndex);
+        });
+      } catch (e) {
+        // iframe ещё не загрузился
+      }
+    }
+    setInterval(updateLive, 90);
+    window.showPanel('intro');
+  </script>
+</body>
+</html>

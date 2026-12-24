@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12313f">
+  <meta name="description" content="«Сократический старт» — интерактивный онбординг образовательной платформы «Сократиум»: три миссии, очки, серия, бейджи и бесплатный вводный урок.">
+  <meta property="og:title" content="Сократический старт — первый шаг в Сократиуме">
+  <meta property="og:description" content="Три миссии, 26 мыслей Сократа и приз — бесплатный вводный урок.">
+  <title>Сократический старт — первый шаг в Сократиуме</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body data-phase="start">
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="site-header">
+      <a class="site-brand" href="#top" aria-label="Сократиум — в начало страницы">
+        <img src="assets/icon.svg" width="44" height="44" alt="" class="site-brand-mark">
+        <span class="site-brand-text"><strong>Сократиум</strong><small>школа учиться думать</small></span>
+      </a>
+      <div class="header-pill"><span class="pulse-dot" aria-hidden="true"></span>Первый шаг · интерактивный онбординг</div>
+    </header>
+
+    <div class="hero-layout" id="top">
+      <aside class="intro-panel" aria-label="О мини-игре">
+        <span class="eyebrow">Онбординг нового ученика</span>
+        <h1>Сократический <em>старт</em></h1>
+        <p class="hero-lead">Три маленькие миссии — и вы уже знаете, как учиться в «Сократиуме». Сократ бежит сам: ваша задача — вовремя прыгать и собирать мысли.</p>
+
+        <ol class="mission-list" aria-label="Маршрут из трёх миссий">
+          <li class="mission-list-item is-current" data-intro-step="0">
+            <span class="mission-list-num">01</span>
+            <div class="mission-list-copy"><strong>Сомневайся</strong><p>Соберите 3 мысли и разомните ум.</p></div>
+            <span class="mission-list-status" aria-hidden="true">→</span>
+          </li>
+          <li class="mission-list-item" data-intro-step="1">
+            <span class="mission-list-num">02</span>
+            <div class="mission-list-copy"><strong>Исследуй</strong><p>Соберите 6 мыслей и держите серию.</p></div>
+            <span class="mission-list-status" aria-hidden="true">→</span>
+          </li>
+          <li class="mission-list-item" data-intro-step="2">
+            <span class="mission-list-num">03</span>
+            <div class="mission-list-copy"><strong>Действуй</strong><p>Догоните афинянина и начните диалог.</p></div>
+            <span class="mission-list-status" aria-hidden="true">→</span>
+          </li>
+        </ol>
+
+        <div class="reward-preview">
+          <span class="reward-preview-label">Награда за прохождение</span>
+          <div class="reward-preview-main">
+            <span class="reward-gift" aria-hidden="true">✦</span>
+            <div><strong>Бесплатный вводный урок</strong><span>+ гайд «7 вопросов для учёбы»</span></div>
+          </div>
+        </div>
+        <p class="hero-note"><span>≈ 3 минуты</span><span>без регистрации</span><span>6 бейджей</span></p>
+      </aside>
+
+      <section class="game-column" aria-label="Мини-игра">
+        <div class="game-shell">
+          <div class="hud" id="hud">
+            <div class="hud-group">
+              <div class="hud-chip hud-chip-score"><span>Очки</span><strong id="hud-score">0</strong></div>
+              <div class="hud-chip hud-chip-streak"><span>Серия</span><strong id="hud-streak">×0</strong></div>
+              <div class="hud-chip hud-chip-time"><span>Время</span><strong id="hud-time">0,0 с</strong></div>
+            </div>
+            <div class="hud-actions">
+              <button class="hud-icon-btn" id="btn-sound" type="button" aria-label="Выключить звук" aria-pressed="true" title="Звук включён">
+                <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="m16 9 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              </button>
+              <button class="hud-btn" id="btn-pause" type="button" aria-label="Поставить игру на паузу">Пауза</button>
+            </div>
+          </div>
+
+          <div class="mission-bar" id="mission-bar">
+            <div class="mission-bar-head">
+              <div class="mission-steps" aria-hidden="true">
+                <span class="mission-step is-current" data-mission-step="0">1 · Сомневайся</span>
+                <span class="mission-step" data-mission-step="1">2 · Исследуй</span>
+                <span class="mission-step" data-mission-step="2">3 · Действуй</span>
+              </div>
+              <div class="mission-summary">
+                <span id="mission-caption">Миссия 1 из 3</span>
+                <strong id="mission-progress-label">Мысли 0 / 3</strong>
+              </div>
+            </div>
+            <div class="progress-track" id="mission-progress" role="progressbar" aria-label="Прогресс миссии" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="progress-fill" id="mission-progress-fill"></span>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage">
+<!-- SCENE -->
+            </div>
+            <div class="coach-tip" id="coach-tip" role="note"><span class="coach-icon" aria-hidden="true">↗</span><span><strong>Прыгайте через разрыв.</strong> Нажмите «Прыжок» или тапните по полю.</span></div>
+            <div class="float-layer" id="float-layer" aria-hidden="true"></div>
+            <div class="toast-layer" id="toast-layer" role="status" aria-live="polite"></div>
+          </div>
+
+          <p class="keyboard-hint"><kbd>Пробел</kbd>, <kbd>W</kbd> или <kbd>↑</kbd> — прыжок · <kbd>P</kbd> — пауза · <kbd>R</kbd> — заново</p>
+          <p class="game-caption">Серия растёт с каждым прыжком без падения — и приносит больше очков.</p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <span>© 2026 Сократиум · школа учиться думать</span>
+      <span>Учебный кейс: прикладная задача — онбординг новых учеников</span>
+    </footer>
+  </main>
+
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Старт / онбординг -->
+  <div class="modal-layer" id="modal-start" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="modal-card start-card">
+      <div class="brand-row">
+        <img class="brand-mark" src="assets/icon.svg" width="52" height="52" alt="">
+        <span class="eyebrow">Сократиум · первый шаг</span>
+      </div>
+      <h1 id="start-title">Сократический <em>старт</em></h1>
+      <p class="lead">Проведите Сократа через три мысли. Это короткий онбординг: вы попробуете формат обучения и получите приз.</p>
+
+      <div class="start-missions" aria-label="Три миссии">
+        <div class="start-mission"><span class="start-mission-num">1</span><div><strong>Сомневайся</strong><small>3 мысли</small></div></div>
+        <div class="start-mission"><span class="start-mission-num">2</span><div><strong>Исследуй</strong><small>6 мыслей</small></div></div>
+        <div class="start-mission"><span class="start-mission-num">3</span><div><strong>Действуй</strong><small>догнать афинянина</small></div></div>
+      </div>
+
+      <div class="rules">
+        <div class="rule">
+          <span class="rule-num">1</span>
+          <p><strong>Сократ бежит сам.</strong> Прыгайте кнопкой «Прыжок», тапом по полю или пробелом.</p>
+        </div>
+        <div class="rule">
+          <span class="rule-num">2</span>
+          <p><strong>Собирайте мысли и серию.</strong> Каждый прыжок — мысль Сократа, очки и шаг к бейджу.</p>
+        </div>
+        <div class="rule">
+          <span class="rule-num">3</span>
+          <p><strong>Пройдите три миссии.</strong> В финале — бесплатный вводный урок и гайд для учёбы.</p>
+        </div>
+      </div>
+
+      <div class="start-meta">
+        <div class="start-record" id="start-record">Первый запуск — установите свой рекорд.</div>
+        <div class="keys">
+          <span><kbd>Пробел</kbd> / <kbd>W</kbd> / <kbd>↑</kbd> — прыжок</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-wide" id="btn-start" type="button">Начать путь <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="fineprint">Демо-платформа «Сократиум» · учебный кейс. Без регистрации и отправки данных.</p>
+    </div>
+  </div>
+
+  <!-- Пауза -->
+  <div class="modal-layer hidden" id="modal-pause" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="modal-card compact-card">
+      <span class="eyebrow">Пауза</span>
+      <h2 id="pause-title">Сократ переводит дыхание</h2>
+      <p class="lead">Можно вернуться в игру или начать путь заново.</p>
+      <div class="modal-actions modal-actions-column">
+        <button class="btn btn-primary" id="btn-resume" type="button">Продолжить</button>
+        <button class="btn btn-secondary" id="btn-restart-pause" type="button">Начать заново</button>
+        <button class="btn btn-quiet" id="btn-menu-pause" type="button">В главное меню</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Миссия выполнена -->
+  <div class="modal-layer hidden" id="modal-mission" role="dialog" aria-modal="true" aria-labelledby="mission-modal-title">
+    <div class="modal-card mission-card" id="mission-card">
+      <span class="eyebrow" id="mission-modal-eyebrow">Миссия 1 из 3</span>
+      <div class="mission-check" aria-hidden="true">✓</div>
+      <h2 id="mission-modal-title">Миссия пройдена!</h2>
+      <p class="lead" id="mission-modal-takeaway"></p>
+      <div class="badge-unlock" id="mission-modal-badge">
+        <span class="badge-medal" id="mission-modal-badge-icon" aria-hidden="true">★</span>
+        <div><span>Новый бейдж</span><strong id="mission-modal-badge-title">Первый вопрос</strong></div>
+      </div>
+      <div class="stats mission-stats">
+        <div class="stat"><span>Мысли</span><strong id="mission-modal-thoughts">3</strong></div>
+        <div class="stat"><span>Бонус</span><strong id="mission-modal-bonus">+50</strong></div>
+        <div class="stat"><span>Всего очков</span><strong id="mission-modal-score">0</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-wide" id="btn-next-mission" type="button">Следующая миссия <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="fineprint" id="mission-modal-next-note">Впереди — миссия «Исследуй».</p>
+    </div>
+  </div>
+
+  <!-- Финал / поражение -->
+  <div class="modal-layer hidden" id="modal-result" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card result-card" id="result-card">
+      <div class="result-head">
+        <span class="eyebrow" id="result-eyebrow">Погоня завершена</span>
+        <h2 id="result-title">Афинянин пойман!</h2>
+        <p class="lead" id="result-message"></p>
+      </div>
+      <div class="stats result-stats">
+        <div class="stat stat-score"><span>Счёт</span><strong id="result-score">0</strong></div>
+        <div class="stat"><span>Время</span><strong id="result-time">0,0 с</strong></div>
+        <div class="stat"><span>Серия</span><strong id="result-streak">0</strong></div>
+        <div class="stat"><span>Рекорд</span><strong id="result-best">—</strong></div>
+      </div>
+      <p class="result-breakdown" id="result-breakdown"></p>
+
+      <div class="result-badges-wrap" id="result-badges-wrap">
+        <span class="result-badges-title">Ваши бейджи</span>
+        <div class="badge-row" id="result-badges"></div>
+      </div>
+
+      <div class="result-win-extra" id="result-win-extra">
+        <div class="reward-box" id="result-reward">
+          <span class="reward-gift" aria-hidden="true">✦</span>
+          <div><span class="reward-label">Ваш приз</span><strong>Бесплатный вводный урок + гайд «7 вопросов для учёбы»</strong></div>
+        </div>
+        <form class="lead-form" id="lead-form" novalidate>
+          <label class="lead-form-label" for="lead-email">Куда отправить доступ к вводному уроку?</label>
+          <div class="lead-form-row">
+            <input class="lead-input" id="lead-email" name="email" type="email" placeholder="name@example.com" autocomplete="email" inputmode="email">
+            <button class="btn btn-primary" id="lead-submit" type="submit">Записаться на урок <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="form-note" id="form-note">Демо-режим: email остаётся в браузере и никуда не отправляется.</p>
+        </form>
+        <div class="lead-success hidden" id="lead-success" role="status"></div>
+      </div>
+
+      <div class="modal-actions result-actions">
+        <button class="btn btn-secondary" id="btn-replay" type="button">Сыграть ещё раз</button>
+        <button class="btn btn-quiet" id="btn-menu" type="button">В главное меню</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="touch-controls" aria-label="Сенсорное управление">
+    <button class="touch-btn touch-jump" id="touch-jump" type="button" aria-label="Прыжок">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="touch-jump-label">Прыжок</span>
+    </button>
+  </div>
+
+  <script src="characters.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

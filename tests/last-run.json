@@ -1,0 +1,120 @@
+{
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "filter": null,
+  "finishedAt": "2026-12-24T14:38:33.881Z",
+  "browser": "chrome.exe",
+  "results": [
+    {
+      "name": "TC-01. Загрузка, стартовый экран, 3 миссии, 26 мыслей и 6 бейджей",
+      "status": "passed",
+      "durationMs": 1139
+    },
+    {
+      "name": "TC-02. Старт: автобег, таймер и первая миссия",
+      "status": "passed",
+      "durationMs": 1363
+    },
+    {
+      "name": "TC-03. Управление только прыжком: A/← не двигают Сократа",
+      "status": "passed",
+      "durationMs": 1348
+    },
+    {
+      "name": "TC-04. Первый прыжок: очки, серия, мысль и прогресс",
+      "status": "passed",
+      "durationMs": 1013
+    },
+    {
+      "name": "TC-05. Миссия 1: три мысли, бонус и бейдж «Первый вопрос»",
+      "status": "passed",
+      "durationMs": 4576
+    },
+    {
+      "name": "TC-06. Миссия 2: шесть мыслей, бейджи серии и переход к финалу",
+      "status": "passed",
+      "durationMs": 12257
+    },
+    {
+      "name": "TC-07. Полный цикл: три миссии, победа, приз и CTA",
+      "status": "passed",
+      "durationMs": 51279
+    },
+    {
+      "name": "TC-08. Поражение при падении и повторная попытка",
+      "status": "passed",
+      "durationMs": 2665
+    },
+    {
+      "name": "TC-09. Поражение при побеге афинянина",
+      "status": "passed",
+      "durationMs": 3664
+    },
+    {
+      "name": "TC-10. Пауза останавливает таймер, продолжение возвращает игру",
+      "status": "passed",
+      "durationMs": 1703
+    },
+    {
+      "name": "TC-11. Перезапуск из паузы сбрасывает очки, серию и миссию",
+      "status": "passed",
+      "durationMs": 1503
+    },
+    {
+      "name": "TC-12. Возврат в главное меню из паузы",
+      "status": "passed",
+      "durationMs": 1267
+    },
+    {
+      "name": "TC-13. Рекорд и бейджи сохраняются после перезагрузки",
+      "status": "passed",
+      "durationMs": 1916
+    },
+    {
+      "name": "TC-14. CTA-форма: валидация email, успех и приватность",
+      "status": "passed",
+      "durationMs": 1846
+    },
+    {
+      "name": "TC-15. Звук: переключатель, сохранение настройки",
+      "status": "passed",
+      "durationMs": 1713
+    },
+    {
+      "name": "TC-16. Портретный режим и сенсорное управление (390×844)",
+      "status": "passed",
+      "durationMs": 1979
+    },
+    {
+      "name": "TC-17. Компактный экран 320×568: всё помещается без наложений",
+      "status": "passed",
+      "durationMs": 980
+    },
+    {
+      "name": "TC-18. Граница побега относительно ширины сцены",
+      "status": "passed",
+      "durationMs": 1181
+    },
+    {
+      "name": "TC-19. Генерация 200 платформ и четыре типа",
+      "status": "passed",
+      "durationMs": 1022
+    },
+    {
+      "name": "TC-20. Нет внешних запросов и ошибок загрузки",
+      "status": "passed",
+      "durationMs": 1460
+    },
+    {
+      "name": "TC-21. Запуск Enter, прыжки W и ↑",
+      "status": "passed",
+      "durationMs": 1813
+    },
+    {
+      "name": "TC-22. Камера и бесконечная генерация в реальном времени",
+      "status": "passed",
+      "durationMs": 3637
+    }
+  ]
+}

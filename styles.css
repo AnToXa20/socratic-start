@@ -1,4 +1,9 @@
 :root {
+  /* Страница использует собственную тёмную палитру. Запрещаем Chrome Android
+     Auto Dark Theme принудительно перекрашивать SVG-персонажей и сцену:
+     иначе белые одежды Сократа и светлые колонны становятся чёрными. */
+  color-scheme: only light;
+
   --ink: #30281d;
   --ink-soft: #5c4c3a;
   --paper: #fbf4e7;
@@ -651,11 +656,18 @@ body[data-phase="start"] .coach-tip {
   background: #7eb3ce;
   box-shadow: inset 0 0 0 1px rgba(10, 26, 34, 0.28);
   isolation: isolate;
+  color-scheme: only light;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
   user-select: none;
   -webkit-user-select: none;
+}
+
+/* Дублируем opt-out на всех потомков сцены: некоторые версии Chrome
+   проверяют color-scheme на уровне SVG-элементов при forced-dark. */
+.stage * {
+  color-scheme: only light;
 }
 
 #scene {
